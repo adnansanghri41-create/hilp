@@ -45,3 +45,20 @@ Do not enter real personal, identity, banking or financial information into this
 6. Complete security, privacy, compliance and deployment reviews.
 
 For Next.js authentication, follow the official guide and enforce authorization close to the data source and in every mutation or route handler: https://nextjs.org/docs/app/guides/authentication
+
+
+## Supabase backend setup
+
+The repository includes a Supabase SSR client setup and an initial database migration.
+
+1. Create a Supabase project.
+2. In the Supabase SQL Editor, run `supabase/migrations/202612080001_initial_schema.sql`.
+3. Copy `.env.example` to `.env.local` for local development.
+4. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from your Supabase project's API settings.
+5. Add the same two variables in Vercel → Project → Settings → Environment Variables, then redeploy.
+
+The publishable key is intended for browser use. Never expose a secret/service-role key in a `NEXT_PUBLIC_*` variable or commit credentials to Git.
+
+The migration enables row-level security. Investor records are read-only from the client API; users can only read their own records, while admin reads are role-gated. Admin role assignment and any transaction-writing workflow must be handled through a separately authorized, audited server-side process.
+
+**Important:** this is an application foundation, not a live investment platform. It does not verify financial products, calculate guaranteed returns, or execute deposits, withdrawals, trades, or payouts. Do not enter real customer or financial data until the business, compliance, security, and operational controls have been independently reviewed.
