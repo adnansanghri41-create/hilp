@@ -106,7 +106,7 @@ using (id = (select auth.uid()))
 with check (id = (select auth.uid()));
 
 -- Restrict writable profile columns so users cannot promote themselves.
-revoke all on public.profiles from anon;
+revoke all on public.profiles from anon, authenticated;
 grant select on public.profiles to authenticated;
 grant update (full_name, phone) on public.profiles to authenticated;
 
