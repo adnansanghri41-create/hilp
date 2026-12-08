@@ -2,14 +2,14 @@ import Link from "next/link";
 import { ArrowDownLeft, ArrowUpRight, CalendarDays, ChevronRight, CircleDollarSign, Clock3, Download, MoreHorizontal, Plus, Wallet } from "lucide-react";
 
 const activity = [
-  { date:"12 Sep 2026", title:"Portfolio allocation review", type:"Account activity", amount:"—", status:"Completed" },
-  { date:"08 Sep 2026", title:"Profile information updated", type:"Account activity", amount:"—", status:"Completed" },
-  { date:"02 Sep 2026", title:"Welcome to Hilal Invest", type:"Onboarding", amount:"—", status:"Completed" }
+  { date:"Sample record 03", title:"Portfolio allocation review", type:"Account activity", amount:"—", status:"Completed" },
+  { date:"Sample record 02", title:"Profile information updated", type:"Account activity", amount:"—", status:"Completed" },
+  { date:"Sample record 01", title:"Welcome to Hilal Invest", type:"Onboarding", amount:"—", status:"Completed" }
 ];
 
 export default function DashboardPage() {
   return <div className="space-y-8">
-    <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="eyebrow">Monday, 12 October 2026</p><h1 className="serif mt-2 text-4xl text-[#173b30]">Your overview.</h1><p className="mt-2 text-xs text-[#7c887f]">A considered view of your account and activity.</p></div><Link href="/dashboard/portfolio" className="btn-outline !py-3">View portfolio <ChevronRight size={15}/></Link></div>
+    <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="eyebrow">Sample account snapshot</p><h1 className="serif mt-2 text-4xl text-[#173b30]">Your overview.</h1><p className="mt-2 text-xs text-[#7c887f]">A considered view of your account and activity.</p></div><Link href="/dashboard/portfolio" className="btn-outline !py-3">View portfolio <ChevronRight size={15}/></Link></div>
     <div className="rounded-lg border border-[#d9e3d9] bg-[#eaf1e9] px-5 py-4"><p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#526e5d]">Demonstration account</p><p className="mt-1 text-xs leading-5 text-[#61766a]">This portal uses sample information to demonstrate the interface. It is not connected to a real account, bank, wallet or investment platform.</p></div>
     <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {[{label:"Example portfolio value",value:"$24,850.00",change:"Illustrative only",icon:Wallet},{label:"Total contributions",value:"$22,000.00",change:"Sample figure",icon:ArrowDownLeft},{label:"Example change",value:"+$2,850.00",change:"Not an actual return",icon:CircleDollarSign},{label:"Account status",value:"Preview",change:"No live account linked",icon:Clock3}].map(({label,value,change,icon:Icon})=><div key={label} className="card p-5"><div className="flex items-center justify-between"><span className="text-[10px] font-semibold text-[#829087]">{label}</span><span className="rounded-md bg-[#eef3ed] p-2 text-[#9a8358]"><Icon size={17}/></span></div><p className="serif mt-5 text-[27px] text-[#173b30]">{value}</p><p className="mt-2 text-[10px] text-[#87938a]">{change}</p></div>)}
