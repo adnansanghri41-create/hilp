@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
 import { Activity, ArrowDownToLine, ArrowLeft, Bell, CircleHelp, CreditCard, LayoutDashboard, LogOut, Menu, Settings, ShieldCheck, UserRound, Wallet, ChartNoAxesCombined } from "lucide-react";
 
 const links = [
@@ -8,7 +10,12 @@ const links = [
   { href: "/dashboard/profile", label: "Profile & settings", icon: UserRound }
 ];
 
-export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) redirect("/auth/sign-in");
+  }
   return <div className="min-h-screen bg-[#f5f7f3] text-[#173b30]">
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-[250px] flex-col border-r border-[#e5eae4] bg-white lg:flex">
       <Link href="/" className="flex h-[78px] items-center gap-3 border-b border-[#edf0eb] px-7">
