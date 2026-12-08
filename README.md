@@ -19,8 +19,9 @@ Open http://localhost:3000.
 ## Routes
 
 - `/` — public marketing page
-- `/login` — sign-in UI preview
-- `/register` — registration UI preview
+- `/auth/sign-in` — Supabase email/password sign-in
+- `/auth/sign-up` — account registration with email confirmation
+- `/auth/callback` — confirmation callback
 - `/dashboard` — investor overview with illustrative sample data
 - `/dashboard/portfolio` — portfolio allocation preview
 - `/dashboard/transactions` — sample activity history
@@ -49,7 +50,7 @@ For Next.js authentication, follow the official guide and enforce authorization 
 
 ## Supabase backend setup
 
-The repository includes a Supabase SSR client setup and an initial database migration.
+The repository includes Supabase SSR clients, email/password sign-in and registration, session refresh middleware, a confirmation callback, route-level dashboard/admin checks, and an initial database migration. With Supabase environment variables configured, dashboard access requires a signed-in user and `/admin` additionally requires the `admin` profile role. Without credentials, the visual demo remains available.
 
 1. Create a Supabase project.
 2. In the Supabase SQL Editor, run `supabase/migrations/202612080001_initial_schema.sql`.
