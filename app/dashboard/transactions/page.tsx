@@ -2,10 +2,10 @@ import Link from "next/link";
 import { ArrowDownLeft, ArrowLeft, ArrowUpRight, CalendarDays, Filter, Search } from "lucide-react";
 
 const rows = [
-  {id:"ACT-1004",name:"Profile information updated",date:"12 Oct 2026",kind:"Account activity",status:"Completed",amount:"—"},
-  {id:"ACT-1003",name:"Portfolio allocation review",date:"08 Oct 2026",kind:"Account activity",status:"Completed",amount:"—"},
-  {id:"ACT-1002",name:"Welcome checklist viewed",date:"04 Oct 2026",kind:"Onboarding",status:"Completed",amount:"—"},
-  {id:"ACT-1001",name:"Account preview created",date:"01 Oct 2026",kind:"Onboarding",status:"Completed",amount:"—"}
+  {id:"ACT-1004",name:"Profile information updated",date:"Sample date 04",kind:"Account activity",status:"Completed",amount:"—"},
+  {id:"ACT-1003",name:"Portfolio allocation review",date:"Sample date 03",kind:"Account activity",status:"Completed",amount:"—"},
+  {id:"ACT-1002",name:"Welcome checklist viewed",date:"Sample date 02",kind:"Onboarding",status:"Completed",amount:"—"},
+  {id:"ACT-1001",name:"Account preview created",date:"Sample date 01",kind:"Onboarding",status:"Completed",amount:"—"}
 ];
 
 export default function TransactionsPage() {
